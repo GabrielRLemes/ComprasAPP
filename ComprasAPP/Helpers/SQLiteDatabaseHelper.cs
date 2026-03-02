@@ -25,7 +25,7 @@ namespace ComprasAPP.Helpers
             return _conn.QueryAsync<Produto>(sql, p.Descricao, p.Quantidade, p.Preco, p.Id);
         }
 
-        public Task<int> Delete(Int id) 
+        public Task<int> Delete(int id) 
         {
             return _conn.Table<Produto>().DeleteAsync(i => i.Id == id);
         }
@@ -39,7 +39,7 @@ namespace ComprasAPP.Helpers
         {
             string sql = "SELECT * Produto WHERE Descricao LIKE '%" + q + "%'";
 
-            return _conn.QueryAsync<Produto>(sql, p.Descricao, p.Quantidade, p.Preco, p.Id);
+            return _conn.QueryAsync<Produto>(sql);
         }
 
     }
